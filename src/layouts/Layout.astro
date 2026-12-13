@@ -1,4 +1,6 @@
 ---
+import OpeningAnimation from '../components/OpeningAnimation.astro';
+
 interface Props {
 	title?: string;
 }
@@ -14,9 +16,34 @@ const { title = 'cafe-sample' } = Astro.props;
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400&family=Instrument+Serif&display=swap"
+			rel="stylesheet"
+		/>
 		<title>{title}</title>
 	</head>
 	<body>
+		<OpeningAnimation />
 		<slot />
 	</body>
 </html>
+
+<style is:global>
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	html,
+	body {
+		margin: 0;
+		overflow-x: hidden;
+	}
+
+	body {
+		background: #f4e6e4;
+	}
+</style>
