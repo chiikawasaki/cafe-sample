@@ -1,0 +1,131 @@
+---
+import bg from '../assets/firstview_bg.png';
+import hero from '../assets/fristview_img.png';
+---
+
+<section class="firstview" style={`--fv-bg: url('${bg.src}')`}>
+	<div class="firstview__frame">
+		<button class="firstview__menu" type="button" aria-label="メニューを開く">
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+
+		<div class="firstview__visual">
+			<img
+				class="firstview__photo"
+				src={hero.src}
+				width={hero.width}
+				height={hero.height}
+				alt="王冠のスタンドに盛られたマカロン、スコーン、サンドイッチ"
+			/>
+			<h1 class="firstview__title">
+				<span class="firstview__title-line">Maison</span>
+				<span class="firstview__title-line">du</span>
+				<span class="firstview__title-line">Ruban</span>
+			</h1>
+		</div>
+
+		<p class="firstview__info">
+			<span>東京メトロ表参道駅 A2出口より徒歩5分</span>
+			<span>11:00～19:00 (L.O 18:00)</span>
+			<span>定休日 毎週水曜日</span>
+		</p>
+	</div>
+</section>
+
+<style>
+	.firstview {
+		min-height: 100dvh;
+		background-color: #f4e6e4;
+		background-image: var(--fv-bg);
+		background-position: center top;
+		background-size: cover;
+		background-repeat: no-repeat;
+	}
+
+	.firstview__frame {
+		position: relative;
+		width: min(100%, 24.5625rem);
+		min-height: 100dvh;
+		margin-inline: auto;
+	}
+
+	.firstview__menu {
+		position: absolute;
+		z-index: 2;
+		top: 1.35rem;
+		right: 1.35rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		width: 1.35rem;
+		height: 0.85rem;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	.firstview__menu span {
+		display: block;
+		height: 1px;
+		background: #fff;
+	}
+
+	.firstview__visual {
+		position: absolute;
+		z-index: 1;
+		top: 50%;
+		left: 50%;
+		width: 84.5%;
+		transform: translate(-50%, -42%);
+	}
+
+	.firstview__title {
+		position: absolute;
+		z-index: 2;
+		top: 0;
+		left: 50%;
+		width: max-content;
+		margin: 0;
+		color: #fff;
+		font-family: 'Instrument Serif', 'Times New Roman', serif;
+		font-size: clamp(2.45rem, 10.4vw, 2.75rem);
+		font-weight: 400;
+		line-height: 0.9;
+		letter-spacing: 0.02em;
+		text-align: center;
+		text-shadow: 0 4px 4px rgb(0 0 0 / 25%);
+		transform: translate(-50%, calc(-50% + 0.85rem));
+	}
+
+	.firstview__title-line {
+		display: block;
+	}
+
+	.firstview__photo {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.firstview__info {
+		position: absolute;
+		z-index: 2;
+		bottom: 8%;
+		left: 12%;
+		margin: 0;
+		color: #fff;
+		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+		text-shadow: 0 4px 4px rgb(0 0 0 / 25%);
+		font-size: 0.8125rem;
+		font-weight: 400;
+		line-height: 1.75;
+		letter-spacing: 0.04em;
+	}
+
+	.firstview__info span {
+		display: block;
+	}
+</style>
