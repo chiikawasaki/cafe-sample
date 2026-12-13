@@ -1,0 +1,219 @@
+---
+import bg from '../assets/menu_bg.png';
+import photo from '../assets/menu_img.png';
+
+const items = [
+	{
+		titleLead: 'Ruban Afternoon',
+		titleRest: 'Tea',
+		price: '¥5000',
+		description:
+			'リボンをモチーフにしたスイーツを中心に、Maison de Rubanの世界観を楽しめる定番のアフタヌーンティーです。',
+	},
+	{
+		titleLead: 'Ruban Afternoon',
+		titleRest: 'Tea',
+		price: '¥5000',
+		description:
+			'リボンをモチーフにしたスイーツを中心に、Maison de Rubanの世界観を楽しめる定番のアフタヌーンティーです。',
+	},
+	{
+		titleLead: 'Ruban Afternoon',
+		titleRest: 'Tea',
+		price: '¥5000',
+		description:
+			'リボンをモチーフにしたスイーツを中心に、Maison de Rubanの世界観を楽しめる定番のアフタヌーンティーです。',
+	},
+];
+---
+
+<section class="menu" id="menu" style={`--menu-bg: url('${bg.src}')`}>
+	<div class="menu__inner">
+		<h2 class="menu__heading">Menu</h2>
+		<ul class="menu__list">
+			{
+				items.map((item) => (
+					<li>
+						<article class="menu-card">
+							<img
+								class="menu-card__photo"
+								src={photo.src}
+								width={photo.width}
+								height={photo.height}
+								alt="ピンクのティーセットと3段のアフタヌーンティースタンド"
+							/>
+							<div class="menu-card__body">
+								<div class="menu-card__title-row">
+									<h3>
+										{item.titleLead} {item.titleRest}
+									</h3>
+									<p class="menu-card__price">{item.price}</p>
+								</div>
+								<p class="menu-card__text">{item.description}</p>
+								<a class="menu-card__more" href="#menu">
+									<span>もっと見る</span>
+									<svg viewBox="0 0 16 16" aria-hidden="true">
+										<path
+											d="M6 3.5 10.5 8 6 12.5"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.2"
+											stroke-linecap="round"
+											stroke-linejoin="round"></path>
+									</svg>
+								</a>
+							</div>
+						</article>
+					</li>
+				))
+			}
+		</ul>
+		<a class="menu__all" href="#menu">
+			全てのメニューを見る
+			<svg viewBox="0 0 16 16" aria-hidden="true">
+				<path
+					d="M6 3.5 10.5 8 6 12.5"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.2"
+					stroke-linecap="round"
+					stroke-linejoin="round"></path>
+			</svg>
+		</a>
+	</div>
+</section>
+
+<style>
+	.menu {
+		background-color: #f8f3ee;
+		background-image: var(--menu-bg);
+		background-position: center top;
+		background-repeat: no-repeat;
+		background-size: 100% 100%;
+	}
+
+	.menu__inner {
+		width: min(100%, 24.5625rem);
+		margin-inline: auto;
+		padding: 65px 1.25rem;
+	}
+
+	.menu__heading {
+		margin: 0 0 1.75rem;
+		color: #bca2a9;
+		font-family: 'Instrument Serif', 'Times New Roman', serif;
+		font-size: 32px;
+		font-weight: 400;
+		letter-spacing: 0.04em;
+		text-align: center;
+	}
+
+	.menu__list {
+		display: grid;
+		gap: 1.9rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.menu-card {
+		overflow: hidden;
+		border: 1px solid #c9a9ae;
+		border-radius: 1rem;
+		background: #fff;
+	}
+
+	.menu-card__photo {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.menu-card__body {
+		padding: 1.75rem 1.9rem 2rem;
+	}
+
+	.menu-card__title-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
+		column-gap: 0.75rem;
+		row-gap: 0.4rem;
+	}
+
+	.menu-card__title-row h3 {
+		grid-column: 1 / -1;
+		margin: 0;
+		color: #bca2a9;
+		font-family: 'Instrument Serif', 'Times New Roman', serif;
+		font-size: 32px;
+		font-weight: 400;
+		line-height: 1.2;
+		white-space: nowrap;
+	}
+
+	.menu-card__price {
+		grid-column: 1;
+		justify-self: start;
+		margin: 0;
+		color: #646361;
+		font-family: 'Instrument Serif', 'Times New Roman', serif;
+		font-size: 1.45rem;
+		font-weight: 400;
+		line-height: 1;
+		white-space: nowrap;
+	}
+
+	.menu-card__text {
+		margin: 0.75rem 0 0;
+		color: #646361;
+		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+		font-size: 0.9rem;
+		font-weight: 400;
+		line-height: 1.45;
+	}
+
+	.menu-card__more {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 12.75rem;
+		height: 2.75rem;
+		margin: 2.35rem auto 0;
+		padding: 0 1.45rem;
+		border-radius: 999px;
+		background: #ddb2bd;
+		color: #fff;
+		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+		font-size: 0.95rem;
+		text-decoration: none;
+	}
+
+	.menu-card__more svg {
+		width: 1rem;
+		height: 1rem;
+	}
+
+	.menu__all svg {
+		width: 0.85rem;
+		height: 0.85rem;
+	}
+
+	.menu__all {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.8rem;
+		width: 14rem;
+		height: 2.75rem;
+		margin: 2rem auto 0;
+		padding: 0 0.75rem;
+		border-radius: 999px;
+		background: #ddb2bd;
+		color: #fff;
+		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+		font-size: 0.95rem;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+</style>
