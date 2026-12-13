@@ -1,9 +1,12 @@
 ---
+import { Image, getImage } from 'astro:assets';
 import bg from '../assets/firstview_bg.png';
 import hero from '../assets/fristview_img.png';
+
+const optimizedBg = await getImage({ src: bg, format: 'webp' });
 ---
 
-<section class="firstview" style={`--fv-bg: url('${bg.src}')`}>
+<section class="firstview" style={`--fv-bg: url('${optimizedBg.src}')`}>
 	<div class="firstview__frame">
 		<button class="firstview__menu" type="button" aria-label="メニューを開く">
 			<span></span>
@@ -12,11 +15,10 @@ import hero from '../assets/fristview_img.png';
 		</button>
 
 		<div class="firstview__visual">
-			<img
+			<Image
 				class="firstview__photo"
-				src={hero.src}
-				width={hero.width}
-				height={hero.height}
+				src={hero}
+				format="webp"
 				alt="王冠のスタンドに盛られたマカロン、スコーン、サンドイッチ"
 			/>
 			<h1 class="firstview__title">
