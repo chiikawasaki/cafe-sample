@@ -19,6 +19,8 @@ const optimizedBg = await getImage({ src: bg, format: 'webp' });
 				class="firstview__photo"
 				src={hero}
 				format="webp"
+				loading="eager"
+				fetchpriority="high"
 				alt="王冠のスタンドに盛られたマカロン、スコーン、サンドイッチ"
 			/>
 			<h1 class="firstview__title">

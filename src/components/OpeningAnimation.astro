@@ -1,0 +1,94 @@
+<div class="opening" aria-hidden="true">
+	<span class="opening__curtain opening__curtain--1"></span>
+	<span class="opening__curtain opening__curtain--2"></span>
+</div>
+
+<script is:inline>
+	const opening = document.querySelector('.opening');
+
+	const startOpening = async () => {
+		await document.fonts.ready;
+		requestAnimationFrame(() => opening?.classList.add('is-ready'));
+	};
+
+	if (document.readyState === 'complete') {
+		startOpening();
+	} else {
+		window.addEventListener('load', startOpening, { once: true });
+	}
+</script>
+
+<style>
+	.opening {
+		position: fixed;
+		z-index: 9999;
+		inset: 0;
+		overflow: hidden;
+		background: #fff;
+		pointer-events: auto;
+	}
+
+	.opening.is-ready {
+		animation: opening-finish 1.75s linear forwards;
+	}
+
+	.opening__curtain {
+		position: absolute;
+		inset: 0;
+		transform: translateY(-101%);
+		will-change: transform;
+	}
+
+	.opening.is-ready .opening__curtain {
+		animation: curtain-drop 1.15s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+	}
+
+	.opening.is-ready .opening__curtain--1 {
+		background: rgb(248 231 233 / 78%);
+		animation-delay: 0.25s;
+	}
+
+	.opening.is-ready .opening__curtain--2 {
+		background: rgb(244 216 222);
+		animation-delay: 0.55s;
+	}
+
+	@keyframes curtain-drop {
+		0% {
+			transform: translateY(-101%);
+		}
+
+		48% {
+			transform: translateY(0);
+		}
+
+		100% {
+			transform: translateY(101%);
+		}
+	}
+
+	@keyframes opening-finish {
+		0%,
+		62% {
+			visibility: visible;
+			background-color: #fff;
+		}
+
+		63%,
+		99% {
+			visibility: visible;
+			background-color: transparent;
+		}
+
+		100% {
+			visibility: hidden;
+			pointer-events: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.opening {
+			display: none;
+		}
+	}
+</style>
