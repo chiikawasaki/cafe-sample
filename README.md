@@ -1,26 +1,20 @@
-# Astro 基本スターターキット
+# cafe-sample
 
-このプロジェクトは、次のコマンドで作った Astro の基本テンプレートです。
-
-```sh
-npm create astro@latest -- --template basics
-```
+Astro で作るサイトです。ページは `src/pages` に追加します。
 
 ## ディレクトリ構成
 
 ```text
 /
 ├── public/
+│   ├── favicon.ico
 │   └── favicon.svg
 ├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
 │   ├── layouts
 │   │   └── Layout.astro
 │   └── pages
 │       └── index.astro
+├── astro.config.mjs
 └── package.json
 ```
 
@@ -41,4 +35,4 @@ npm create astro@latest -- --template basics
 
 ## 参考
 
-詳しくは [Astro のドキュメント](https://docs.astro.build/ja/) と [Discord](https://astro.build/chat) を見てください。
+詳しくは [Astro のドキュメント](https://docs.astro.build/ja/) を見てください。
