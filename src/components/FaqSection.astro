@@ -1,0 +1,202 @@
+---
+const items = [
+	{
+		question: '予約なしでも利用できますか？',
+		answer:
+			'ご予約なしでもご利用いただけます。混み合う時間帯は、お待ちいただく場合があります。',
+	},
+	{
+		question: '一人でも利用できますか？',
+		answer: 'お一人様でもご利用いただけます。',
+	},
+	{
+		question: '推し活グッズの持ち込みは可能ですか？',
+		answer:
+			'可能です。他のお客様のご迷惑にならない範囲で、お楽しみください。',
+	},
+];
+---
+
+<section class="faq" id="faq">
+	<div class="faq__inner">
+		<h2 class="faq__heading">FAQ</h2>
+		<div class="faq__list">
+			{
+				items.map((item) => (
+					<details class="faq__item">
+						<summary>
+							<span>{item.question}</span>
+							<svg viewBox="0 0 16 16" aria-hidden="true">
+								<path
+									d="M3.5 6 8 10.5 12.5 6"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</summary>
+						<div class="faq__body">
+							<p>{item.answer}</p>
+						</div>
+					</details>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.faq {
+		background: #fbf7f3;
+	}
+
+	.faq__inner {
+		width: min(100%, 24.5625rem);
+		margin-inline: auto;
+		padding: 65px 2.65rem 4.5rem;
+	}
+
+	.faq__heading {
+		margin: 0;
+		color: #3c3938;
+		font-family: 'Instrument Serif', 'Times New Roman', serif;
+		font-size: 32px;
+		font-weight: 400;
+		letter-spacing: 0.04em;
+		text-align: center;
+	}
+
+	.faq__list {
+		margin-top: 2.5rem;
+	}
+
+	.faq__item {
+		border-bottom: 1px solid #ddd8d2;
+	}
+
+	.faq__body {
+		height: 0;
+		overflow: hidden;
+		opacity: 0;
+		transition:
+			height 0.45s ease,
+			opacity 0.45s ease;
+	}
+
+	.faq__item.is-open .faq__body,
+	.faq__item[open]:not([data-animated]) .faq__body {
+		opacity: 1;
+	}
+
+	.faq__item[open]:not([data-animated]) .faq__body {
+		height: auto;
+	}
+
+	.faq__item summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.25rem;
+		padding: 1.65rem 0.15rem;
+		color: #5c5956;
+		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+		font-size: 0.95rem;
+		font-weight: 400;
+		line-height: 1.7;
+		letter-spacing: 0.04em;
+		list-style: none;
+		cursor: pointer;
+	}
+
+	.faq__item summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq__item summary:focus-visible {
+		outline: 2px solid #d7b4bc;
+		outline-offset: 2px;
+	}
+
+	.faq__item svg {
+		flex: none;
+		width: 0.9rem;
+		height: 0.9rem;
+		transition: transform 0.45s ease;
+	}
+
+	.faq__item.is-open svg,
+	.faq__item[open]:not([data-animated]) svg {
+		transform: rotate(180deg);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.faq__body,
+		.faq__item svg {
+			transition: none;
+		}
+	}
+
+	.faq__item p {
+		margin: 0;
+		padding: 0 1.75rem 1.5rem 0.15rem;
+		color: #646361;
+		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+		font-size: 0.875rem;
+		font-weight: 400;
+		line-height: 1.75;
+	}
+</style>
+
+<script>
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	for (const item of document.querySelectorAll('.faq__item')) {
+		const summary = item.querySelector('summary');
+		const body = item.querySelector('.faq__body');
+		if (!summary || !body) continue;
+
+		item.dataset.animated = '';
+		let onEnd = null;
+
+		summary.addEventListener('click', (event) => {
+			event.preventDefault();
+			const willOpen = !item.classList.contains('is-open');
+
+			if (reduceMotion) {
+				item.classList.toggle('is-open', willOpen);
+				item.open = willOpen;
+				body.style.height = '';
+				return;
+			}
+
+			if (onEnd) body.removeEventListener('transitionend', onEnd);
+
+			const start = body.getBoundingClientRect().height;
+			item.classList.toggle('is-open', willOpen);
+			if (willOpen) item.open = true;
+			body.style.height = `${start}px`;
+			const end = willOpen ? body.scrollHeight : 0;
+			void body.offsetWidth;
+
+			requestAnimationFrame(() => {
+				body.style.height = `${end}px`;
+			});
+
+			onEnd = (transitionEvent) => {
+				if (transitionEvent.propertyName !== 'height' || transitionEvent.target !== body) return;
+				body.removeEventListener('transitionend', onEnd);
+				onEnd = null;
+				if (item.classList.contains('is-open') !== willOpen) return;
+				if (willOpen) {
+					body.style.height = 'auto';
+				} else {
+					item.open = false;
+					body.style.height = '';
+				}
+			};
+			body.addEventListener('transitionend', onEnd);
+		});
+	}
+</script>
