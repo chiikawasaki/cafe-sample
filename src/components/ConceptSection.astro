@@ -1,0 +1,122 @@
+---
+import { Image, getImage } from 'astro:assets';
+import bg from '../assets/concept_bg.png';
+import interior from '../assets/concept_img1.png';
+import tea from '../assets/concept_img2.png';
+
+const optimizedBg = await getImage({ src: bg, format: 'webp' });
+---
+
+<section class="concept" id="concept" style={`--concept-bg: url('${optimizedBg.src}')`}>
+	<div class="concept__inner">
+		<h2 class="concept__heading">Concept</h2>
+		<Image
+			class="concept__photo concept__photo--interior"
+			src={interior}
+			format="webp"
+			alt="ピンクのテーブルクロスと猫脚の椅子が並ぶ店内"
+		/>
+		<p class="concept__text">
+			お気に入りの洋服を着て、心ときめくスイーツを楽しむ。<br />
+			Maison de Rubanは、日常を少し離れ、自分の好きな可愛いに浸ることができるアフタヌーンティーカフェです。
+		</p>
+		<Image
+			class="concept__photo concept__photo--tea"
+			src={tea}
+			format="webp"
+			alt="王冠を飾った3段のアフタヌーンティースタンド"
+		/>
+		<a class="concept__more c-btn" href="#concept">
+			<span>もっと見る</span>
+			<svg viewBox="0 0 16 16" aria-hidden="true">
+				<path
+					d="M6 3.5 10.5 8 6 12.5"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.2"
+					stroke-linecap="round"
+					stroke-linejoin="round"></path>
+			</svg>
+		</a>
+	</div>
+</section>
+
+<style>
+	.concept {
+		background-color: #f6ebe9;
+		background-image: var(--concept-bg);
+		background-position: center top;
+		background-repeat: no-repeat;
+		background-size: 100% 100%;
+	}
+
+	.concept__inner {
+		width: min(100%, 24.5625rem);
+		margin-inline: auto;
+		padding: 65px 0 72px;
+	}
+
+	.concept__heading {
+		margin: 0;
+		color: #bca2a9;
+		font-family: 'Instrument Serif', 'Times New Roman', serif;
+		font-size: 32px;
+		font-weight: 400;
+		letter-spacing: 0.04em;
+		text-align: center;
+	}
+
+	.concept__photo {
+		display: block;
+		height: auto;
+	}
+
+	.concept__photo--interior {
+		width: 68%;
+		margin-top: -10px 
+	}
+
+	.concept__text {
+		margin: 1rem 0 0;
+		padding-inline: 2.5rem;
+		color: #646361;
+		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+		font-size: 0.875rem;
+		font-weight: 400;
+		line-height: 1.5;
+		line-break: strict;
+	}
+
+	.concept__photo--tea {
+		width: 48%;
+		margin: 0.875rem 10% 0 auto;
+	}
+
+	.concept__more {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 10.5rem;
+		height: 2.375rem;
+		margin: 5.25rem auto 0;
+		padding: 0 1.4rem;
+		border: 1px solid #646361;
+		border-radius: 999px;
+		color: #646361;
+		--btn-slide: #ddb2bd;
+		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+		font-size: 0.8125rem;
+		text-decoration: none;
+	}
+
+	.concept__more svg {
+		width: 0.85rem;
+		height: 0.85rem;
+	}
+
+	.concept__more:hover,
+	.concept__more:focus-visible {
+		border-color: #ddb2bd;
+		color: #fff;
+	}
+</style>
