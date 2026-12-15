@@ -1,0 +1,83 @@
+<footer class="footer">
+	<div class="footer__inner">
+		<p class="footer__name">Maison du Ruban</p>
+		<nav class="footer__nav" aria-label="フッター">
+			<a href="#menu">Menu</a>
+			<a href="#concept">Concept</a>
+			<a href="#access">Access</a>
+			<a href="#faq">FAQ</a>
+		</nav>
+		<address class="footer__info">
+			<span>〒xxx-xxxx 東京都渋谷区神宮前 xxx xxx 2F</span>
+			<span>11:00〜19:00 (L.O 18:00) 定休日 毎週水曜日</span>
+		</address>
+		<p class="footer__copy">© Maison du Ruban</p>
+		<p class="footer__note">このサイトは架空のカフェを題材にしたサンプルです。</p>
+	</div>
+</footer>
+
+<style>
+	.footer {
+		background: #f6e9e8;
+	}
+
+	.footer__inner {
+		width: min(100%, 24.5625rem);
+		margin-inline: auto;
+		padding: 65px 2rem 3rem;
+		text-align: center;
+	}
+
+	.footer__name {
+		margin: 0;
+		color: #bca2a9;
+		font-family: 'Instrument Serif', 'Times New Roman', serif;
+		font-size: 1.75rem;
+		font-weight: 400;
+		letter-spacing: 0.02em;
+		line-height: 1.2;
+	}
+
+	.footer__nav {
+		display: flex;
+		justify-content: center;
+		gap: 1.35rem;
+		margin-top: 1.75rem;
+	}
+
+	.footer__nav a {
+		color: #646361;
+		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+		font-size: 0.875rem;
+		letter-spacing: 0.04em;
+		text-decoration: none;
+	}
+
+	.footer__info {
+		display: grid;
+		gap: 0.35rem;
+		margin: 1.75rem 0 0;
+		color: #646361;
+		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+		font-size: 0.75rem;
+		font-style: normal;
+		font-weight: 400;
+		line-height: 1.7;
+	}
+
+	.footer__copy {
+		margin: 2.25rem 0 0;
+		color: #646361;
+		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+		font-size: 0.7rem;
+		letter-spacing: 0.04em;
+	}
+
+	.footer__note {
+		margin: 0.6rem 0 0;
+		color: #646361;
+		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+		font-size: 0.7rem;
+		line-height: 1.6;
+	}
+</style>
