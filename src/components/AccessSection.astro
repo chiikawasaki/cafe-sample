@@ -1,0 +1,133 @@
+---
+const mapSrc =
+	'https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD%E8%A1%A8%E5%8F%82%E9%81%93%E9%A7%85&hl=ja&z=16&output=embed';
+---
+
+<section class="access" id="access">
+	<div class="access__inner">
+		<h2 class="access__heading">Access</h2>
+
+		<div class="access__group">
+			<h3>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path
+						d="M12 21.2s6.4-5.7 6.4-10.3a6.4 6.4 0 0 0-12.8 0c0 4.6 6.4 10.3 6.4 10.3z"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.4"
+						stroke-linejoin="round"></path>
+					<circle cx="12" cy="10.8" r="2.1" fill="none" stroke="currentColor" stroke-width="1.4"
+					></circle>
+				</svg>
+				Location
+			</h3>
+			<address>
+				<span>〒xxx-xxxx</span>
+				<span>東京都渋谷区神宮前</span>
+				<span>xxx xxx 2F</span>
+				<span class="access__walk">東京メトロ表参道駅 A2出口より徒歩5分</span>
+			</address>
+		</div>
+
+		<div class="access__group">
+			<h3>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="12" cy="12" r="7.4" fill="none" stroke="currentColor" stroke-width="1.4"
+					></circle>
+					<path
+						d="M12 8.2V12l2.6 1.8"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.4"
+						stroke-linecap="round"
+						stroke-linejoin="round"></path>
+				</svg>
+				Hours
+			</h3>
+			<p>
+				<span>11:00〜19:00 (L.O 18:00)</span>
+				<span>定休日 毎週水曜日</span>
+			</p>
+		</div>
+
+		<iframe
+			class="access__map"
+			src={mapSrc}
+			title="東京メトロ表参道駅の地図"
+			loading="lazy"
+			referrerpolicy="no-referrer-when-downgrade"
+			allowfullscreen></iframe>
+	</div>
+</section>
+
+<style>
+	.access {
+		background: #f6e9e8;
+	}
+
+	.access__inner {
+		width: min(100%, 24.5625rem);
+		margin-inline: auto;
+		padding: 65px 1.85rem 4.5rem;
+	}
+
+	.access__heading {
+		margin: 0;
+		color: #3c3938;
+		font-family: 'Instrument Serif', 'Times New Roman', serif;
+		font-size: 32px;
+		font-weight: 400;
+		letter-spacing: 0.02em;
+		text-align: center;
+	}
+
+	.access__group {
+		margin-top: 3.25rem;
+		padding-inline: 1.35rem;
+	}
+
+	.access__group h3 {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+		margin: 0;
+		color: #3c3938;
+		font-family: 'Instrument Serif', 'Times New Roman', serif;
+		font-size: 1.15rem;
+		font-weight: 400;
+		line-height: 1;
+	}
+
+	.access__group svg {
+		flex: none;
+		width: 1.15rem;
+		height: 1.15rem;
+		color: #d7b4bc;
+	}
+
+	.access address,
+	.access__group p {
+		display: grid;
+		gap: 0.35rem;
+		margin: 0.95rem 0 0;
+		padding-left: 1.85rem;
+		color: #646361;
+		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+		font-size: 0.9rem;
+		font-style: normal;
+		font-weight: 400;
+		line-height: 1.45;
+	}
+
+	.access__walk {
+		margin-top: 0.85rem;
+	}
+
+	.access__map {
+		display: block;
+		width: 100%;
+		height: 13.5rem;
+		margin-top: 3.5rem;
+		border: 0;
+	}
+</style>
