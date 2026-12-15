@@ -2,30 +2,38 @@
 import { Image, getImage } from 'astro:assets';
 import bg from '../assets/menu_bg.png';
 import photo from '../assets/menu_img.png';
+import photoStrawberry from '../assets/menu_img2.jpeg';
+import photoAnniversary from '../assets/menu_img3.jpeg';
 
 const optimizedBg = await getImage({ src: bg, format: 'webp' });
 
 const items = [
 	{
+		photo,
+		alt: 'ピンクのティーセットと3段のアフタヌーンティースタンド',
 		titleLead: 'Ruban Afternoon',
 		titleRest: 'Tea',
 		price: '¥5000',
 		description:
-			'リボンをモチーフにしたスイーツを中心に、Maison de Rubanの世界観を楽しめる定番のアフタヌーンティーです。',
+			'リボンをモチーフにしたスイーツを中心に、Maison du Rubanの世界観を楽しめる定番のアフタヌーンティーです。',
 	},
 	{
-		titleLead: 'Ruban Afternoon',
+		photo: photoStrawberry,
+		alt: 'いちごとローズをあしらった3段のアフタヌーンティースタンド',
+		titleLead: 'Seasonal Strawberry',
 		titleRest: 'Tea',
-		price: '¥5000',
+		price: '¥6,800',
 		description:
-			'リボンをモチーフにしたスイーツを中心に、Maison de Rubanの世界観を楽しめる定番のアフタヌーンティーです。',
+			'甘酸っぱいいちごと優雅なローズを組み合わせた、季節限定のアフタヌーンティーです。',
 	},
 	{
-		titleLead: 'Ruban Afternoon',
-		titleRest: 'Tea',
-		price: '¥5000',
+		photo: photoAnniversary,
+		alt: 'リボンのケーキとシャンパンを添えた記念日のアフタヌーンティー',
+		titleLead: 'Princess Anniversary',
+		titleRest: 'plan',
+		price: '¥7500',
 		description:
-			'リボンをモチーフにしたスイーツを中心に、Maison de Rubanの世界観を楽しめる定番のアフタヌーンティーです。',
+			'お誕生日や大切な記念日を彩る特別なプランです。',
 	},
 ];
 ---
@@ -40,9 +48,9 @@ const items = [
 						<article class="menu-card">
 							<Image
 								class="menu-card__photo"
-								src={photo}
+								src={item.photo}
 								format="webp"
-								alt="ピンクのティーセットと3段のアフタヌーンティースタンド"
+								alt={item.alt}
 							/>
 							<div class="menu-card__body">
 								<div class="menu-card__title-row">
