@@ -2,13 +2,174 @@
 import { client } from '../lib/microcms';
 
 type News = {
-  title: string;
+  contents: {
+    title: string;
+    publishedAt: string;
+  }[];
 };
 
 const data = await client.getObject<News>({
   endpoint: 'news',
 });
+
+// microCMSでの公開日時を表示ように変える処理
+// 2026-12-19T16:30:00.000Z -> 2026.12.20
+const formatDate = (value: string) =>
+  new Intl.DateTimeFormat('ja-JP', {
+    timeZone: 'Asia/Tokyo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  })
+    .format(new Date(value))
+    .replaceAll('/', '.');
 ---
-<section class="newssection">
-    {data.contents.map((item) => <h1>{item.title}</h1>)}
+<section class="news" id="news">
+  <div class="news__inner">
+    <h2 class="news__heading">News</h2>
+    <ul class="news__list">
+      {
+        data.contents.map((item) => (
+          <li>
+            <a class="news__item" href="#news">
+              <time class="news__date" datetime={item.publishedAt}>
+                {formatDate(item.publishedAt)}
+              </time>
+              <span class="news__row">
+                <span class="news__title">{item.title}</span>
+                <span class="news__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16">
+                    <path
+                      d="M6 3.5 10.5 8 6 12.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"></path>
+                  </svg>
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="news__more c-btn" href="#news">
+      <span>もっと見る</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path
+          d="M6 3.5 10.5 8 6 12.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
+    </a>
+  </div>
 </section>
+
+<style>
+  .news {
+    background: #f7f3ee;
+  }
+
+  .news__inner {
+    width: min(100%, 24.5625rem);
+    margin-inline: auto;
+    padding: 4.5rem 1.25rem 4.25rem;
+  }
+
+  .news__heading {
+    margin: 0 0 2.75rem;
+    color: #4f4742;
+    font-family: 'Instrument Serif', 'Times New Roman', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+
+  .news__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .news__item {
+    display: block;
+    padding: 1.35rem 0 1.45rem;
+    border-bottom: 1px solid #e4dcd4;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .news__date {
+    display: block;
+    margin-bottom: 0.7rem;
+    color: #c3b6ab;
+    font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  .news__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.85rem;
+  }
+
+  .news__title {
+    color: #5c534c;
+    font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .news__arrow {
+    display: grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    border: 1px solid #ddd4cb;
+    border-radius: 50%;
+    color: #b7aaa0;
+  }
+
+  .news__arrow svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  .news__more {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 12.75rem;
+    height: 2.75rem;
+    margin: 2.6rem auto 0;
+    padding: 0 1.35rem 0 1.55rem;
+    border: 1px solid #ddb2bd;
+    border-radius: 999px;
+    background: #ddb2bd;
+    color: #fff;
+    --btn-slide: #fff;
+    --btn-slide-text: #ddb2bd;
+    font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+
+  .news__more svg {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .news__more:hover,
+  .news__more:focus-visible {
+    border-color: #ddb2bd;
+    color: #ddb2bd;
+  }
+</style>
