@@ -1,0 +1,14 @@
+---
+import { client } from '../lib/microcms';
+
+type News = {
+  title: string;
+};
+
+const data = await client.getObject<News>({
+  endpoint: 'news',
+});
+---
+<section class="newssection">
+    {data.contents.map((item) => <h1>{item.title}</h1>)}
+</section>
