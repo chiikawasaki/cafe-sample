@@ -13,7 +13,7 @@ const items = [
 		alt: 'ピンクのティーセットと3段のアフタヌーンティースタンド',
 		titleLead: 'Ruban Afternoon',
 		titleRest: 'Tea',
-		price: '¥5000',
+		price: '¥5,000',
 		description:
 			'リボンをモチーフにしたスイーツを中心に、Maison du Rubanの世界観を楽しめる定番のアフタヌーンティーです。',
 	},
@@ -31,7 +31,7 @@ const items = [
 		alt: 'リボンのケーキとシャンパンを添えた記念日のアフタヌーンティー',
 		titleLead: 'Princess Anniversary',
 		titleRest: 'plan',
-		price: '¥7500',
+		price: '¥7,500',
 		description:
 			'お誕生日や大切な記念日を彩る特別なプランです。',
 	},
@@ -60,7 +60,7 @@ const items = [
 									<p class="menu-card__price">{item.price}</p>
 								</div>
 								<p class="menu-card__text">{item.description}</p>
-								<a class="menu-card__more" href="#menu">
+								<a class="menu-card__more c-btn" href="#menu">
 									<span>もっと見る</span>
 									<svg viewBox="0 0 16 16" aria-hidden="true">
 										<path
@@ -78,7 +78,7 @@ const items = [
 				))
 			}
 		</ul>
-		<a class="menu__all" href="#menu">
+		<a class="menu__all c-btn" href="#menu">
 			全てのメニューを見る
 			<svg viewBox="0 0 16 16" aria-hidden="true">
 				<path
@@ -191,9 +191,12 @@ const items = [
 		height: 2.75rem;
 		margin: 2.35rem auto 0;
 		padding: 0 1.45rem;
+		border: 1px solid #ddb2bd;
 		border-radius: 999px;
 		background: #ddb2bd;
 		color: #fff;
+		--btn-slide: #fff;
+		--btn-slide-text: #ddb2bd;
 		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
 		font-size: 0.95rem;
 		text-decoration: none;
@@ -202,6 +205,14 @@ const items = [
 	.menu-card__more svg {
 		width: 1rem;
 		height: 1rem;
+	}
+
+	.menu-card__more:hover,
+	.menu-card__more:focus-visible,
+	.menu__all:hover,
+	.menu__all:focus-visible {
+		border-color: #ddb2bd;
+		color: #ddb2bd;
 	}
 
 	.menu__all svg {
@@ -218,9 +229,12 @@ const items = [
 		height: 2.75rem;
 		margin: 2rem auto 0;
 		padding: 0 0.75rem;
+		border: 1px solid #ddb2bd;
 		border-radius: 999px;
 		background: #ddb2bd;
 		color: #fff;
+		--btn-slide: #fff;
+		--btn-slide-text: #ddb2bd;
 		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
 		font-size: 0.95rem;
 		text-decoration: none;
