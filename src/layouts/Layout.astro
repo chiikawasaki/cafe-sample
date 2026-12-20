@@ -59,14 +59,11 @@ const { title = 'cafe-sample' } = Astro.props;
 	.c-btn::after {
 		content: '';
 		position: absolute;
-		top: 0;
-		left: -40%;
+		inset: 0;
 		z-index: -1;
-		width: 180%;
-		height: 12rem;
 		background: var(--btn-slide, #c48b9a);
-		transform: skewY(-10deg) scale(1, 0);
-		transform-origin: left top;
+		transform: scaleX(0);
+		transform-origin: left center;
 		transition: transform 0.4s ease;
 		pointer-events: none;
 	}
@@ -78,7 +75,7 @@ const { title = 'cafe-sample' } = Astro.props;
 
 	.c-btn:hover::after,
 	.c-btn:focus-visible::after {
-		transform: skewY(-10deg) scale(1, 1);
+		transform: scaleX(1);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
