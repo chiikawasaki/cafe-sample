@@ -46,4 +46,45 @@ const { title = 'cafe-sample' } = Astro.props;
 	body {
 		background: #f4e6e4;
 	}
+
+	.c-btn {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		transition:
+			color 0.15s ease,
+			border-color 0.4s ease;
+	}
+
+	.c-btn::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: -40%;
+		z-index: -1;
+		width: 180%;
+		height: 12rem;
+		background: var(--btn-slide, #c48b9a);
+		transform: skewY(-10deg) scale(1, 0);
+		transform-origin: left top;
+		transition: transform 0.4s ease;
+		pointer-events: none;
+	}
+
+	.c-btn:hover,
+	.c-btn:focus-visible {
+		color: var(--btn-slide-text, #fff);
+	}
+
+	.c-btn:hover::after,
+	.c-btn:focus-visible::after {
+		transform: skewY(-10deg) scale(1, 1);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.c-btn,
+		.c-btn::after {
+			transition: none;
+		}
+	}
 </style>
