@@ -15,6 +15,7 @@ const optimizedBg = await getImage({ src: bg, format: 'webp' });
 			src={interior}
 			format="webp"
 			alt="ピンクのテーブルクロスと猫脚の椅子が並ぶ店内"
+			data-concept-photo
 		/>
 		<p class="concept__text">
 			お気に入りの洋服を着て、心ときめくスイーツを楽しむ。<br />
@@ -25,6 +26,7 @@ const optimizedBg = await getImage({ src: bg, format: 'webp' });
 			src={tea}
 			format="webp"
 			alt="王冠を飾った3段のアフタヌーンティースタンド"
+			data-concept-photo
 		/>
 		<a class="concept__more c-btn" href="#concept">
 			<span>もっと見る</span>
@@ -69,6 +71,20 @@ const optimizedBg = await getImage({ src: bg, format: 'webp' });
 	.concept__photo {
 		display: block;
 		height: auto;
+	}
+
+	.concept.is-animating .concept__photo {
+		opacity: 0;
+		transform: translateY(1.5rem);
+		transition:
+			opacity 0.7s ease,
+			transform 0.7s ease;
+		transition-delay: var(--concept-photo-delay, 0s);
+	}
+
+	.concept.is-animating .concept__photo.is-visible {
+		opacity: 1;
+		transform: none;
 	}
 
 	.concept__photo--interior {
@@ -156,4 +172,52 @@ const optimizedBg = await getImage({ src: bg, format: 'webp' });
 			font-size: 0.95rem;
 		}
 	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.concept.is-animating .concept__photo,
+		.concept.is-animating .concept__photo.is-visible {
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+	}
 </style>
+
+<script>
+	const section = document.querySelector('.concept');
+	const photos = document.querySelectorAll('[data-concept-photo]');
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	if (section instanceof HTMLElement && photos.length > 0) {
+		if (reduceMotion || !('IntersectionObserver' in window)) {
+			photos.forEach((photo) => photo.classList.add('is-visible'));
+		} else {
+			section.classList.add('is-animating');
+
+			const observer = new IntersectionObserver(
+				(entries) => {
+					const visibleEntries = entries
+						.filter((entry) => entry.isIntersecting)
+						.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+					visibleEntries.forEach((entry, index) => {
+						const photo = entry.target;
+						if (!(photo instanceof HTMLElement)) {
+							return;
+						}
+
+						photo.style.setProperty('--concept-photo-delay', `${index * 0.12}s`);
+						photo.classList.add('is-visible');
+						observer.unobserve(photo);
+					});
+				},
+				{
+					threshold: 0.18,
+					rootMargin: '0px 0px -8% 0px',
+				},
+			);
+
+			photos.forEach((photo) => observer.observe(photo));
+		}
+	}
+</script>

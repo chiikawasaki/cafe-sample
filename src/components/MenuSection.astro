@@ -45,7 +45,7 @@ const items = [
 			{
 				items.map((item) => (
 					<li>
-						<article class="menu-card">
+						<article class="menu-card" data-menu-card>
 							<Image
 								class="menu-card__photo"
 								src={item.photo}
@@ -131,6 +131,20 @@ const items = [
 		border: 1px solid #c9a9ae;
 		border-radius: 1rem;
 		background: #fff;
+	}
+
+	.menu.is-animating .menu-card {
+		opacity: 0;
+		transform: translateY(1.5rem);
+		transition:
+			opacity 0.7s ease,
+			transform 0.7s ease;
+		transition-delay: var(--menu-card-delay, 0s);
+	}
+
+	.menu.is-animating .menu-card.is-visible {
+		opacity: 1;
+		transform: none;
 	}
 
 	.menu-card__photo {
@@ -291,4 +305,52 @@ const items = [
 			margin-top: 2.75rem;
 		}
 	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.menu.is-animating .menu-card,
+		.menu.is-animating .menu-card.is-visible {
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+	}
 </style>
+
+<script>
+	const section = document.querySelector('.menu');
+	const cards = document.querySelectorAll('[data-menu-card]');
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	if (section instanceof HTMLElement && cards.length > 0) {
+		if (reduceMotion || !('IntersectionObserver' in window)) {
+			cards.forEach((card) => card.classList.add('is-visible'));
+		} else {
+			section.classList.add('is-animating');
+
+			const observer = new IntersectionObserver(
+				(entries) => {
+					const visibleEntries = entries
+						.filter((entry) => entry.isIntersecting)
+						.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+					visibleEntries.forEach((entry, index) => {
+						const card = entry.target;
+						if (!(card instanceof HTMLElement)) {
+							return;
+						}
+
+						card.style.setProperty('--menu-card-delay', `${index * 0.12}s`);
+						card.classList.add('is-visible');
+						observer.unobserve(card);
+					});
+				},
+				{
+					threshold: 0.18,
+					rootMargin: '0px 0px -8% 0px',
+				},
+			);
+
+			cards.forEach((card) => observer.observe(card));
+		}
+	}
+</script>
