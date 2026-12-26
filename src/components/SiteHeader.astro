@@ -49,7 +49,28 @@
 	});
 
 	nav?.querySelectorAll('a').forEach((link) => {
-		link.addEventListener('click', () => setOpen(false));
+		link.addEventListener('click', (event) => {
+			const href = link.getAttribute('href');
+			const target = href?.startsWith('#') ? document.querySelector(href) : null;
+
+			setOpen(false);
+
+			if (!(target instanceof HTMLElement) || !href) {
+				return;
+			}
+
+			event.preventDefault();
+
+			const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			target.scrollIntoView({
+				behavior: reduceMotion ? 'auto' : 'smooth',
+				block: 'start',
+			});
+
+			if (location.hash !== href) {
+				history.pushState(null, '', href);
+			}
+		});
 	});
 
 	document.addEventListener('keydown', (event) => {
