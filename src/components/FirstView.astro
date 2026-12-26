@@ -1,40 +1,49 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import bg from '../assets/firstview_bg.png';
 import hero from '../assets/fristview_img.png';
+import heroPc from '../assets/firstview_pc.png';
 
 const optimizedBg = await getImage({ src: bg, format: 'webp' });
+const optimizedHero = await getImage({ src: hero, format: 'webp' });
+const optimizedHeroPc = await getImage({ src: heroPc, format: 'webp' });
 ---
 
 <section class="firstview" style={`--fv-bg: url('${optimizedBg.src}')`}>
 	<div class="firstview__frame">
-		<button class="firstview__menu" type="button" aria-label="メニューを開く">
-			<span></span>
-			<span></span>
-			<span></span>
-		</button>
+		<div class="firstview__hero">
+			<div class="firstview__visual">
+				<picture>
+					<source
+						media="(min-width: 768px)"
+						srcset={optimizedHeroPc.src}
+						width={optimizedHeroPc.attributes.width}
+						height={optimizedHeroPc.attributes.height}
+					/>
+					<img
+						class="firstview__photo"
+						src={optimizedHero.src}
+						width={optimizedHero.attributes.width}
+						height={optimizedHero.attributes.height}
+						alt="王冠のスタンドに盛られたマカロン、スコーン、サンドイッチ"
+						loading="eager"
+						fetchpriority="high"
+						decoding="async"
+					/>
+				</picture>
+				<h1 class="firstview__title">
+					<span class="firstview__title-line">Maison</span>
+					<span class="firstview__title-line">du</span>
+					<span class="firstview__title-line">Ruban</span>
+				</h1>
+			</div>
 
-		<div class="firstview__visual">
-			<Image
-				class="firstview__photo"
-				src={hero}
-				format="webp"
-				loading="eager"
-				fetchpriority="high"
-				alt="王冠のスタンドに盛られたマカロン、スコーン、サンドイッチ"
-			/>
-			<h1 class="firstview__title">
-				<span class="firstview__title-line">Maison</span>
-				<span class="firstview__title-line">du</span>
-				<span class="firstview__title-line">Ruban</span>
-			</h1>
+			<p class="firstview__info">
+				<span>東京メトロ表参道駅 A2出口より徒歩5分</span>
+				<span>11:00～19:00 (L.O 18:00)</span>
+				<span>定休日 毎週水曜日</span>
+			</p>
 		</div>
-
-		<p class="firstview__info">
-			<span>東京メトロ表参道駅 A2出口より徒歩5分</span>
-			<span>11:00～19:00 (L.O 18:00)</span>
-			<span>定休日 毎週水曜日</span>
-		</p>
 	</div>
 </section>
 
@@ -53,28 +62,6 @@ const optimizedBg = await getImage({ src: bg, format: 'webp' });
 		width: min(100%, 24.5625rem);
 		min-height: 100dvh;
 		margin-inline: auto;
-	}
-
-	.firstview__menu {
-		position: absolute;
-		z-index: 2;
-		top: 1.35rem;
-		right: 1.35rem;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		width: 1.35rem;
-		height: 0.85rem;
-		padding: 0;
-		border: 0;
-		background: transparent;
-		cursor: pointer;
-	}
-
-	.firstview__menu span {
-		display: block;
-		height: 1px;
-		background: #fff;
 	}
 
 	.firstview__visual {
@@ -108,6 +95,10 @@ const optimizedBg = await getImage({ src: bg, format: 'webp' });
 		display: block;
 	}
 
+	.firstview__visual picture {
+		display: block;
+	}
+
 	.firstview__photo {
 		display: block;
 		width: 100%;
@@ -131,5 +122,69 @@ const optimizedBg = await getImage({ src: bg, format: 'webp' });
 
 	.firstview__info span {
 		display: block;
+	}
+
+	.firstview__hero {
+		display: contents;
+	}
+
+	@media (min-width: 768px) {
+		.firstview {
+			height: 100dvh;
+			min-height: 100dvh;
+			overflow: hidden;
+		}
+
+		.firstview__frame {
+			width: 100%;
+			height: 100%;
+			min-height: 100%;
+			padding-inline: 0;
+		}
+
+		.firstview__hero {
+			display: block;
+			position: relative;
+			width: fit-content;
+			margin: 1.5rem auto 0;
+		}
+
+		.firstview__visual {
+			position: relative;
+			top: auto;
+			left: auto;
+			width: auto;
+			transform: none;
+		}
+
+		.firstview__visual picture,
+		.firstview__photo {
+			height: auto;
+		}
+
+		.firstview__photo {
+			width: auto;
+			max-width: 84.5vw;
+			max-height: calc(100dvh - 2.25rem);
+			object-fit: contain;
+			object-position: center;
+		}
+
+		.firstview__title {
+			top: 5%;
+			left: 50%;
+			font-size: clamp(3.6rem, 5.6vw, 5.5rem);
+			text-align: center;
+			transform: translateX(-50%);
+		}
+
+		.firstview__info {
+			bottom: 7%;
+			left: 6%;
+			color: #ffffff;
+			font-size: 0.95rem;
+			line-height: 1.85;
+			text-shadow: 0 1px 8px rgb(255 255 255 / 70%);
+		}
 	}
 </style>
