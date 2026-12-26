@@ -108,7 +108,7 @@ const optimizedHeroPc = await getImage({ src: heroPc, format: 'webp' });
 	.firstview__info {
 		position: absolute;
 		z-index: 2;
-		bottom: 8%;
+		bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px) + 1.15rem);
 		left: 12%;
 		margin: 0;
 		color: #fff;

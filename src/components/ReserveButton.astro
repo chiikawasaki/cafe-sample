@@ -1,0 +1,103 @@
+---
+---
+
+<a class="reserve-btn c-btn" href="#access">
+	<svg class="reserve-btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+		<rect
+			x="3.5"
+			y="5"
+			width="17"
+			height="15.5"
+			rx="2"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.5"></rect>
+		<path
+			d="M8 3.5v3.2M16 3.5v3.2M3.5 9.5h17"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.5"
+			stroke-linecap="round"></path>
+		<path
+			d="m8.4 14.4 2.1 2.1 4.6-4.7"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.5"
+			stroke-linecap="round"
+			stroke-linejoin="round"></path>
+	</svg>
+	<span class="reserve-btn__ja">予約する</span>
+</a>
+
+<style>
+	.reserve-btn {
+		position: fixed;
+		z-index: 90;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: #ddb2bd;
+		color: #fff;
+		text-decoration: none;
+		--btn-slide: #c48b9a;
+		--btn-slide-text: #fff;
+	}
+
+	.reserve-btn__icon {
+		flex: none;
+		width: 1.35rem;
+		height: 1.35rem;
+	}
+
+	.reserve-btn__ja {
+		font-family: 'Instrument Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+		font-weight: 400;
+		letter-spacing: 0.12em;
+		line-height: 1;
+	}
+
+	.reserve-btn:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: -4px;
+	}
+
+	@media (max-width: 767px) {
+		.reserve-btn {
+			right: 0;
+			bottom: 0;
+			left: 0;
+			gap: 0.65rem;
+			width: 100%;
+			min-height: 4.25rem;
+			padding: 0.85rem 1.25rem calc(0.85rem + env(safe-area-inset-bottom, 0px));
+		}
+
+		.reserve-btn__ja {
+			font-size: 1.05rem;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.reserve-btn {
+			top: 58%;
+			right: 0;
+			flex-direction: column;
+			gap: 0.75rem;
+			width: 3.65rem;
+			padding: 1.2rem 0 1.35rem;
+			transform: translateY(-50%);
+		}
+
+		.reserve-btn__icon {
+			width: 1.45rem;
+			height: 1.45rem;
+		}
+
+		.reserve-btn__ja {
+			font-size: 1.05rem;
+			letter-spacing: 0.18em;
+			writing-mode: vertical-rl;
+			text-orientation: mixed;
+		}
+	}
+</style>
