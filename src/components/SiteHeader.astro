@@ -1,0 +1,207 @@
+---
+---
+
+<header class="site-header">
+	<button
+		class="site-header__menu"
+		type="button"
+		aria-label="メニューを開く"
+		aria-expanded="false"
+		aria-controls="site-header-nav"
+	>
+		<span></span>
+		<span></span>
+		<span></span>
+	</button>
+
+	<nav class="site-header__nav" id="site-header-nav" aria-label="メイン">
+		<a href="#menu">Menu</a>
+		<a href="#concept">Concept</a>
+		<a href="#news">News</a>
+		<a href="#access">Access</a>
+		<a href="#faq">FAQ</a>
+	</nav>
+</header>
+
+<script>
+	const header = document.querySelector('.site-header');
+	const button = header?.querySelector('.site-header__menu');
+	const nav = header?.querySelector('.site-header__nav');
+	const desktopQuery = window.matchMedia('(min-width: 768px)');
+
+	const setOpen = (open: boolean) => {
+		if (!(header instanceof HTMLElement) || !(button instanceof HTMLButtonElement)) {
+			return;
+		}
+
+		header.classList.toggle('is-open', open);
+		button.setAttribute('aria-expanded', String(open));
+		button.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+		document.body.style.overflow = open && !desktopQuery.matches ? 'hidden' : '';
+	};
+
+	button?.addEventListener('click', () => {
+		if (!(header instanceof HTMLElement)) {
+			return;
+		}
+
+		setOpen(!header.classList.contains('is-open'));
+	});
+
+	nav?.querySelectorAll('a').forEach((link) => {
+		link.addEventListener('click', () => setOpen(false));
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') {
+			setOpen(false);
+		}
+	});
+
+	desktopQuery.addEventListener('change', (event) => {
+		if (event.matches) {
+			setOpen(false);
+		}
+	});
+</script>
+
+<style>
+	.site-header {
+		position: fixed;
+		z-index: 100;
+		top: 0;
+		left: 0;
+		right: 0;
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+		height: 3.25rem;
+		padding: 0 1.35rem;
+		background: transparent;
+		pointer-events: none;
+	}
+
+	.site-header__menu {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		width: 1.35rem;
+		height: 0.85rem;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+		pointer-events: auto;
+	}
+
+	.site-header__menu span {
+		display: block;
+		height: 1px;
+		background: #fff;
+		box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+		transform-origin: center;
+		transition:
+			transform 0.25s ease,
+			opacity 0.2s ease;
+	}
+
+	.site-header.is-open .site-header__menu span:nth-child(1) {
+		transform: translateY(0.4rem) rotate(45deg);
+	}
+
+	.site-header.is-open .site-header__menu span:nth-child(2) {
+		opacity: 0;
+	}
+
+	.site-header.is-open .site-header__menu span:nth-child(3) {
+		transform: translateY(-0.4rem) rotate(-45deg);
+	}
+
+	.site-header.is-open .site-header__menu span {
+		background: #3c3938;
+		box-shadow: none;
+	}
+
+	.site-header__nav {
+		display: none;
+	}
+
+	.site-header.is-open .site-header__nav {
+		position: fixed;
+		z-index: 1;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: stretch;
+		gap: 0;
+		padding: 4.5rem 2.25rem 2.5rem;
+		background: #f4e6e4;
+		pointer-events: auto;
+	}
+
+	.site-header__nav a {
+		color: #ffffff;
+		font-family: 'Instrument Serif', 'Times New Roman', serif;
+		font-size: 1.75rem;
+		letter-spacing: 0.04em;
+		text-align: center;
+		text-decoration: none;
+		text-shadow: 0 1px 8px rgb(0 0 0 / 28%);
+	}
+
+	.site-header.is-open .site-header__nav a {
+		padding: 1.15rem 0;
+		border-bottom: 1px solid rgb(60 57 56 / 28%);
+		color: #3c3938;
+		text-shadow: none;
+	}
+
+	.site-header.is-open .site-header__nav a:first-child {
+		border-top: 1px solid rgb(60 57 56 / 28%);
+	}
+
+	@media (min-width: 768px) {
+		.site-header {
+			height: 3.5rem;
+			padding: 0 3rem;
+		}
+
+		.site-header__menu {
+			display: none;
+		}
+
+		.site-header__nav,
+		.site-header.is-open .site-header__nav {
+			position: static;
+			inset: auto;
+			display: flex;
+			flex-direction: row;
+			justify-content: flex-end;
+			align-items: center;
+			gap: 1.75rem;
+			padding: 0;
+			background: transparent;
+			pointer-events: auto;
+		}
+
+		.site-header__nav a,
+		.site-header.is-open .site-header__nav a,
+		.site-header.is-open .site-header__nav a:first-child {
+			padding: 0;
+			border: 0;
+			color: #ffffff;
+			font-size: 1.15rem;
+			text-align: left;
+			text-shadow: 0 1px 8px rgb(0 0 0 / 28%);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.site-header__menu span {
+			transition: none;
+		}
+	}
+</style>
